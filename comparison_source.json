@@ -1,0 +1,17 @@
+{
+  "cnn9_repository_commit": "44c91d1fafb23d899b7473ce8b9ef13f855877be",
+  "cnn9_metrics": {
+    "training_seconds": 33.930169153000065,
+    "epochs_completed": 7,
+    "test_loss": 2.469425271556247e-05,
+    "test_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "num_classes": 10,
+    "source_commit": "ffda2d14eada57a0c5537700190b309cfea2e120",
+    "tensorflow_version": "2.21.0"
+  },
+  "common_test_images": 1622,
+  "vgg_common_test_accuracy": 0.9722564734895192
+}

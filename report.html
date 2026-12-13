@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная работа №10. Беляев Никита Сергеевич</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;color:#18242e;background:#f2f5f8;margin:0}
+main{max-width:1000px;margin:36px auto;padding:36px;background:white;border-radius:16px}
+h1{font-size:30px;line-height:1.25}h2{margin-top:32px;font-size:23px}
+.metrics{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.metric{background:#eef5fc;padding:18px;border-radius:10px;flex:1;min-width:170px}
+.metric strong{display:block;font-size:30px}.metric span{font-size:14px}
+img{display:block;max-width:100%;height:auto;margin:20px auto}table{border-collapse:collapse;width:100%}
+th,td{padding:8px 12px;border-bottom:1px solid #dce4ec;text-align:left}td:last-child{text-align:right}
+.pending{background:#fff3d4;padding:16px;border-radius:10px}a{color:#165caa}
+@media(max-width:700px){main{margin:0;padding:20px;border-radius:0}h1{font-size:25px}}
+</style></head><body><main>
+<h1>Лабораторная работа №10.<br>VGG16 и Fruits-360</h1>
+<p>Выполнил: Беляев Никита Сергеевич<br>Группа: МОм-25-1</p>
+<p><a href="https://github.com/nikbel777/fruits-360-vgg">Репозиторий GitHub</a> | <a href="https://colab.research.google.com/github/nikbel777/fruits-360-vgg/blob/main/%D0%9B%D0%B0%D0%B1%D0%BE%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0_10_%D0%91%D0%B5%D0%BB%D1%8F%D0%B5%D0%B2.ipynb">Открыть в Colab</a></p>
+<p>Для распознавания фруктов использовал VGG16 с готовыми весами ImageNet.
+Заморозил сверточную часть и обучил новый классификатор на признаках фотографий.</p>
+<div class="metrics"><div class="metric"><strong>98,08%</strong><span>точность на 22 688 тестовых фотографиях</span></div>
+<div class="metric"><strong>494,41 с</strong><span>расчет признаков train/validation и обучение</span></div>
+<div class="metric"><strong>131 класс</strong><span>10 эпох, лучшие веса с пятой эпохи</span></div></div>
+<h2>Данные</h2><p>Использовал 54 154 фотографии для обучения, 13 538 для валидации
+и 22 688 для теста. Размер изменил с 100x100 до 224x224.
+Применял preprocess_input из VGG16 при расчете признаков и предсказании полной моделью.</p>
+<h2>Модель и обучение</h2><p>После VGG16 добавил GlobalAveragePooling2D, Dense(512),
+Dropout(0.5) и Dense(131, softmax). Обучаемых параметров 329 859, замороженных 14 714 688.
+Использовал Adam с lr=0.001 и sparse_categorical_crossentropy.
+Признаки посчитал один раз за 430,96 секунды,
+классификатор обучался 63,45 секунды.
+EarlyStopping с patience=5 восстановил веса пятой эпохи после завершения десятой.</p>
+<img src="training_curves.png" alt="Графики обучения">
+<h2>Результат теста</h2><p>Правильно распознаны 22 252 фотографии, ошибок было 436.
+Macro precision 0.9827, macro recall 0.9807,
+macro F1 0.9803. Расчет признаков тестовых фотографий занял
+140,67 секунды и в указанное время обучения не входит.</p>
+<img src="confusion_matrix.png" alt="Матрица ошибок VGG16">
+<table><thead><tr><th>Правильный класс</th><th>Ответ модели</th><th>Количество</th></tr></thead><tbody><tr><td>Tomato Heart</td><td>Pepper Red</td><td>56</td></tr><tr><td>Corn Husk</td><td>Kohlrabi</td><td>54</td></tr><tr><td>Eggplant</td><td>Beetroot</td><td>30</td></tr><tr><td>Beetroot</td><td>Plum</td><td>27</td></tr><tr><td>Pear</td><td>Apple Golden 3</td><td>27</td></tr><tr><td>Pepino</td><td>Peach Flat</td><td>25</td></tr><tr><td>Pear 2</td><td>Pear Forelle</td><td>20</td></tr><tr><td>Nectarine</td><td>Apple Braeburn</td><td>19</td></tr><tr><td>Apple Crimson Snow</td><td>Apple Red 1</td><td>14</td></tr><tr><td>Apple Braeburn</td><td>Apple Red 2</td><td>13</td></tr></tbody></table>
+<h2>Отдельные примеры</h2><p>Из пяти фотографий правильно распознаны четыре.
+Киви модель приняла за кокос с уверенностью 99,99%.</p>
+<img src="prediction_examples.png" alt="Пять предсказаний">
+<table><thead><tr><th>Правильный класс</th><th>Ответ модели</th><th>Уверенность</th></tr></thead><tbody><tr><td>Apple Braeburn</td><td>Apple Braeburn</td><td>99,98%</td></tr><tr><td>Banana</td><td>Banana</td><td>100,00%</td></tr><tr><td>Blueberry</td><td>Blueberry</td><td>88,74%</td></tr><tr><td>Kiwi</td><td>Cocos</td><td>99,99%</td></tr><tr><td>Lemon</td><td>Lemon</td><td>100,00%</td></tr></tbody></table>
+<h2>Сравнение с работой 9</h2><p>На общих 1622 фотографиях CNN получила 100%,
+VGG16 получила 97,23%.
+У CNN было 10 классов и размер 100x100, у VGG16 131 класс и размер 224x224.
+Результаты относятся к разным условиям обучения.</p>
+<h2>Сохранение</h2><p>После загрузки из файла модель дала тот же ответ для контрольного яблока:
+Apple Braeburn с уверенностью 0.9997987151145935.</p>
+<p class="pending">Проверку скачивания модели с GitHub осталось выполнить после загрузки файлов.</p>
+<h2>Выводы</h2><p>Transfer Learning позволил обучить классификатор для 131 класса,
+оставив готовую часть VGG16 без изменений. На тесте accuracy составила 98,08%.
+Самые частые ошибки связаны с Tomato Heart и Corn Husk.
+Высокая уверенность сопровождалась ошибкой на отдельном примере киви.</p>
+<p>Дальше можно попробовать fine-tuning, аугментацию и подбор шага обучения.
+Такие дополнительные эксперименты и проверка на другом фоне в этой работе не выполнялись.</p>
+<p><a href="Лабораторная_работа_10_Беляев.ipynb">Полный отчет с кодом и результатами</a></p>
+<p>За основу взял методичку «VGG16 Fruits-360.ipynb», презентацию и пример «Задание к лекции 10».
+Фотографии: <a href="https://github.com/Horea94/Fruit-Images-Dataset">Fruits-360</a>.</p>
+</main></body></html>

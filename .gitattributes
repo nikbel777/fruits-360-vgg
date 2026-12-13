@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.keras binary
+*.zip binary
+*.png binary
+*.jpg binary

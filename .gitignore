@@ -1,0 +1,6 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.npy
+lecture10_results.zip
+lecture10/

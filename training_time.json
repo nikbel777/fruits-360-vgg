@@ -1,0 +1,8 @@
+{
+  "feature_extraction_seconds": 430.9572402370002,
+  "feature_stage_wall_seconds": 432.42860000400015,
+  "head_training_seconds": 63.45108806300004,
+  "training_total_seconds": 494.4083283000002,
+  "train_features_loaded_from_cache": false,
+  "val_features_loaded_from_cache": false
+}

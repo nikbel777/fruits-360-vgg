@@ -1,0 +1,12 @@
+{
+  "url": "https://github.com/Horea94/Fruit-Images-Dataset/archive/ffda2d14eada57a0c5537700190b309cfea2e120.zip",
+  "commit": "ffda2d14eada57a0c5537700190b309cfea2e120",
+  "num_classes": 131,
+  "training_before_validation_split": 67692,
+  "test_images": 22688,
+  "image_size": [
+    224,
+    224
+  ],
+  "preprocessing": "tensorflow.keras.applications.vgg16.preprocess_input"
+}
