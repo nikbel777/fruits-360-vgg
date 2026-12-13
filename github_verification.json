@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "repository": "https://github.com/nikbel777/fruits-360-vgg",
+  "repository_commit_tested": "4c4a770fbaef50b1151f20cd8b7b6daa44e99c0c",
+  "model_url": "https://raw.githubusercontent.com/nikbel777/fruits-360-vgg/main/fruits360_vgg16_model.keras",
+  "environment": "Local Windows CPU, fresh process and empty working directory",
+  "python_version": "3.13.13",
+  "tensorflow_version": "2.21.0",
+  "num_classes": 131,
+  "preprocessing": "tensorflow.keras.applications.vgg16.preprocess_input",
+  "true_class": "Apple Braeburn",
+  "predicted_class": "Apple Braeburn",
+  "confidence": 0.9997987151145935,
+  "reference_predicted_class": "Apple Braeburn",
+  "reference_confidence": 0.9997987151145935,
+  "max_absolute_prediction_difference": 1.6589183360338211e-09,
+  "sha256": {
+    "fruits360_vgg16_model.keras": "20485da9acf89fa9bdaab2dbae13fd6ae41b706cfc0311f697d0b44185eea5a5",
+    "class_names_vgg.json": "e540d57a28051b502f3f3f0a3819d387f8a0fd3b6c81a573ae1d1d9f1497a2e8",
+    "expected_prediction.json": "6ac86e8ac6882183b66b76b0af4d3e30f730a64086a9cd4904b1bc09a7dc6266",
+    "test_images/example.jpg": "b81d308d7615106caf367333a48b192bd1aad1772c1e1e61d07688037aac111c",
+    "fruits360_samples.zip": "2475a927bb7e39db8565de7f6ae0be4f788bc9997768c3f949357a25107d024b"
+  }
+}
